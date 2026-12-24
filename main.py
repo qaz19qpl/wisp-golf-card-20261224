@@ -170,8 +170,26 @@ def draw_row(draw, index, hole):
     right_aligned(draw, COL_STROKES_R, cy - 36, str(strokes),
                   sans_bold(64), GREEN_INK)
     diff = strokes - par
-    right_aligned(draw, COL_DIFF_R, cy - 22, f"{diff:+d}",
-                  sans_bold(40), GREEN_INK if diff <= 0 else RED)
+    diff_text = f"{diff:+d}"
+    diff_font = sans_bold(40)
+    diff_color = GREEN_INK if diff <= 0 else RED
+    # Scorecard convention: circle an under-par score (birdie or
+    # better), box an over-par one, so the result reads at a glance.
+    bbox = draw.textbbox((0, 0), diff_text, font=diff_font)
+    text_w = bbox[2] - bbox[0]
+    text_h = bbox[3] - bbox[1]
+    badge = [
+        COL_DIFF_R - text_w - 9,
+        cy - text_h // 2 - 14,
+        COL_DIFF_R + 10,
+        cy + text_h // 2 + 14,
+    ]
+    if diff < 0:
+        draw.ellipse(badge, outline=BRASS, width=3)
+    elif diff > 0:
+        draw.rounded_rectangle(badge, radius=10, outline=RED, width=3)
+    right_aligned(draw, COL_DIFF_R, cy - 22, diff_text,
+                  diff_font, diff_color)
 
 
 def draw_total(draw):
