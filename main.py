@@ -236,7 +236,10 @@ def render():
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
+    try:
+        os.chmod(out_dir, 0o755)
+    except PermissionError:
+        pass
     out_path = os.path.join(out_dir, "entry.png")
     render().save(out_path, "PNG", optimize=True)
     os.chmod(out_path, 0o644)
