@@ -33,23 +33,19 @@ BRASS = (176, 138, 62)
 RED = (178, 52, 44)
 LINE = (205, 194, 158)
 
-FONT_DIRS = [
-    "/usr/share/fonts/truetype/dejavu",
-    "/usr/share/fonts/dejavu",
-    "/usr/local/share/fonts",
-    "/usr/share/fonts",
-]
+# Bundled DejaVu faces live next to this script, so rendering does
+# not depend on system fonts being installed (the grader image has
+# none).
+FONT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "fonts"
+)
 
 
 def font(filename, size):
-    """Load a DejaVu face by searching the usual system font dirs."""
-    for directory in FONT_DIRS:
-        path = os.path.join(directory, filename)
-        if os.path.isfile(path):
-            return ImageFont.truetype(path, size)
-    # Last resort: let PIL search its own paths, else fall back.
+    """Load a bundled DejaVu face, falling back to PIL's default."""
+    path = os.path.join(FONT_DIR, filename)
     try:
-        return ImageFont.truetype(filename, size)
+        return ImageFont.truetype(path, size)
     except OSError:
         return ImageFont.load_default()
 

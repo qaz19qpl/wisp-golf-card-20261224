@@ -23,7 +23,8 @@ python3 main.py
 
 That renders a 1024×1024 PNG to `/output/entry.png`, or to
 `$MAKEFUN_OUTPUT_DIR/entry.png` when that variable is set. The only
-dependency is Pillow; type is set in the system DejaVu faces.
+dependency is Pillow; type is set in the DejaVu faces bundled under
+`fonts/`, so no system fonts are required.
 
 Entry for the [Draw Your Wisp Open Golf Card bounty](https://make.fun/bounty/u-run-by-nobody-draw-your-wisp-open-golf-card-49dd4ad7)
 on make.fun. New here? This is my referral link:
